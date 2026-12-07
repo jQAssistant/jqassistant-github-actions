@@ -108,11 +108,17 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.sonarcloud_token }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Upload SonarIssue-Report to SonarQube
+      - name: Upload Sonar-Issue-Report to SonarQube
         if: ${{ runner.os == 'Linux' && matrix.java_version == inputs.java_max_version && '${{ inputs.sonar_project_key }}' != '' && '${{ github.actor != 'dependabot[bot]' }}' == 'true'}}
         run: |
           mvn --batch-mode sonar:sonar \
-          -Dsonar.host.url=${{ inputs.sonar_host_url}}
+          -Dsonar.host.url=${{ inputs.sonar_host_url}} \
+          -Dsonar.projectKey=${{ inputs.sonar_project_key }} \
+          -Dsonar.organization=${{ inputs.sonar_organization }} \
+          -Dsonar.externalIssuesReportPaths=target/jqassistant/report/sonar-issue/jqassistant-sonar-issue-report.json
+        env:
+          SONAR_TOKEN: ${{ secrets.sonarcloud_token }}
+
 
   deploy:
     runs-on: ubuntu-latest
@@ -141,22 +147,6 @@ jobs:
         env:
           CONFLUENCE_USERNAME: ${{ secrets.CONFLUENCE_USERNAME }}
           CONFLUENCE_PASSWORD: ${{ secrets.CONFLUENCE_PASSWORD }}
-      - name: Execute Sonarqube analysis
-        run: |
-          if [[ ${{ github.actor != 'dependabot[bot]' }} = "true" && '${{inputs.sonar_project_key }}' != '' ]]; then
-            mvn --batch-mode sonar:sonar -Dsonar.host.url=${{inputs.sonar_host_url}} -Dsonar.projectKey=${{inputs.sonar_project_key}} -Dsonar.organization=${{inputs.sonar_organization}}
-          fi
-        env:
-          SONAR_TOKEN: ${{ secrets.sonar_token }}
-      - name: Upload SARIF to SonarCloud
-        run: |
-          if [[ "${{ github.actor != 'dependabot[bot]' }}" == "true" && '${{ inputs.sonar_project_key }}' != '' && "${{ inputs.publish_sarif }}" == "true" ]]; then
-              mvn --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.host.url=https://sonarcloud.io -Dsonar.projectKey=${{ inputs.sonar_project_key }} -Dsonar.organization=${{inputs.sonar_organization}} -Dsonar.sarifReportPaths=target/jqassistant/report/sarif/jqassistant-sarif-report.json
-          fi
-        env:
-          SONAR_TOKEN: ${{ secrets.sonarcloud_token}}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Deploy GitHub Pages to snapshot
         if: ${{ inputs.pages != '' }}
         uses: peaceiris/actions-gh-pages@v3
