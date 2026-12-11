@@ -98,9 +98,9 @@ jobs:
           CONFLUENCE_USERNAME: ${{ secrets.CONFLUENCE_USERNAME }}
           CONFLUENCE_PASSWORD: ${{ secrets.CONFLUENCE_PASSWORD }}
       - name: Upload Sonar-Issue-Report to SonarCloud
-        if: ${{ runner.os == 'Linux' && matrix.java_version == inputs.java_max_version && inputs.sonar_project_key != '' &&  '${{ github.actor != dependabot[bot] }}' == 'true'}}
+        if: ${{ runner.os == 'Linux' && matrix.java_version == inputs.java_max_version && ${{ inputs.sonar_project_key }} != '' &&  '${{ github.actor != dependabot[bot] }}' == 'true'}}
         run: |
-          mvn --batch-mode sonar:sonar \
+          mvn --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
           -Dsonar.host.url=https://sonarcloud.io \
           -Dsonar.projectKey=${{ inputs.sonar_project_key }} \
           -Dsonar.organization=${{ inputs.sonar_organization }} \
