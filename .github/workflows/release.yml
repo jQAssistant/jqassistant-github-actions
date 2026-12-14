@@ -116,7 +116,7 @@ jobs:
 
       - name: Deploy GitHub Pages
         if: ${{ inputs.pages != '' }}
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ${{ github.event.inputs.pages }}
@@ -125,7 +125,7 @@ jobs:
 
       - name: Deploy GitHub Pages to current
         if: ${{ inputs.pages != '' && inputs.deployCurrentDoc == 'true' }}
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ${{ github.event.inputs.pages }}
