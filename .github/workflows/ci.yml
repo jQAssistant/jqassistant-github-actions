@@ -85,7 +85,7 @@ jobs:
           - os: windows-latest
             java_version: ${{ inputs.java_version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - if: ${{ inputs.use_graphviz }}
         uses: ts-graphviz/setup-graphviz@v2
       - uses: actions/setup-java@v6
@@ -96,6 +96,13 @@ jobs:
       - uses: s4u/maven-settings-action@v3.0.0
         with:
           sonatypeSnapshots: true
+          mirrors: |
+            [{
+              "id": "google-maven-central-eu",
+              "name": "Google Maven Central (Europe)",
+              "mirrorOf": "central",
+              "url": "https://maven-central-eu.storage-download.googleapis.com/maven2/"
+            }]
       - name: Build and test with Java ${{ matrix.java_version }}
         shell: bash
         run: mvn --batch-mode --update-snapshots -PIT install -Djqassistant.skip=${{ !(runner.os == 'Linux' && matrix.java_version == inputs.java_max_version) }}
@@ -127,6 +134,13 @@ jobs:
       - uses: s4u/maven-settings-action@v3.0.0
         with:
           sonatypeSnapshots: true
+          mirrors: |
+            [{
+              "id": "google-maven-central-eu",
+              "name": "Google Maven Central (Europe)",
+              "mirrorOf": "central",
+              "url": "https://maven-central-eu.storage-download.googleapis.com/maven2/"
+            }]
           servers: |
             [{
               "id": "sonatype-nexus-snapshots",
