@@ -20,7 +20,7 @@ jobs:
           rsync -a docs/quartz/.* docs/
       - uses: actions/setup-node@v7
         with:
-          node-version: 18.14
+          node-version: 22
       - name: Install Dependencies
         working-directory: ./docs
         run: npm ci
