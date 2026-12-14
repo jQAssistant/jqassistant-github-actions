@@ -85,7 +85,7 @@ jobs:
           - os: windows-latest
             java_version: ${{ inputs.java_version }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - if: ${{ inputs.use_graphviz }}
         uses: ts-graphviz/setup-graphviz@v2
       - uses: actions/setup-java@v6
@@ -123,7 +123,7 @@ jobs:
     needs: build-and-test
     if: contains(fromJSON('["buschmais", "jqassistant-plugin", "jqassistant-tooling", "jQAssistant"]'), github.repository_owner) && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && github.event_name != 'pull_request'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - if: ${{ inputs.use_graphviz }}
         uses: ts-graphviz/setup-graphviz@v2
       - uses: actions/setup-java@v6
