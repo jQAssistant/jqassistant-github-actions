@@ -18,7 +18,7 @@ jobs:
           shopt -s dotglob
           rsync -a docs/quartz/* docs/
           rsync -a docs/quartz/.* docs/
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v7
         with:
           node-version: 18.14
       - name: Install Dependencies
