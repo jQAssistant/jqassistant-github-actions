@@ -8,8 +8,8 @@ jobs:
   build:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           repository: jqassistant-tooling/jqassistant-quartz-docs
           path: docs/quartz
@@ -18,9 +18,9 @@ jobs:
           shopt -s dotglob
           rsync -a docs/quartz/* docs/
           rsync -a docs/quartz/.* docs/
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v7
         with:
-          node-version: 18.14
+          node-version: 22
       - name: Install Dependencies
         working-directory: ./docs
         run: npm ci
@@ -28,7 +28,7 @@ jobs:
         working-directory: ./docs
         run: npx quartz build
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs/public
 
@@ -41,4 +41,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
