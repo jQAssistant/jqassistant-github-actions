@@ -80,7 +80,7 @@ jobs:
           - os: windows-latest
             java_version: ${{ inputs.java_version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - if: ${{ inputs.use_graphviz }}
         uses: ts-graphviz/setup-graphviz@v2
       - uses: actions/setup-java@v6
@@ -88,9 +88,16 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java_version }}
           cache: 'maven'
-      - uses: s4u/maven-settings-action@v3.0.0
+      - uses: s4u/maven-settings-action@v4.1.0
         with:
           sonatypeSnapshots: true
+          mirrors: |
+            [{
+              "id": "google-maven-central-eu",
+              "name": "Google Maven Central (Europe)",
+              "mirrorOf": "central",
+              "url": "https://maven-central-eu.storage-download.googleapis.com/maven2/"
+            }]
       - name: Build and test with Java ${{ matrix.java_version }}
         shell: bash
         run: mvn --batch-mode --update-snapshots -PIT install -Djqassistant.skip=${{ !(runner.os == 'Linux' && matrix.java_version == inputs.java_max_version) }}
@@ -124,7 +131,7 @@ jobs:
     needs: build-and-test
     if: contains(fromJSON('["buschmais", "jqassistant-plugin", "jqassistant-tooling", "jQAssistant"]'), github.repository_owner) && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && github.event_name != 'pull_request'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - if: ${{ inputs.use_graphviz }}
         uses: ts-graphviz/setup-graphviz@v2
       - uses: actions/setup-java@v6
@@ -132,9 +139,16 @@ jobs:
           distribution: temurin
           java-version: ${{ inputs.java_version }}
           cache: 'maven'
-      - uses: s4u/maven-settings-action@v3.0.0
+      - uses: s4u/maven-settings-action@v4.1.0
         with:
           sonatypeSnapshots: true
+          mirrors: |
+            [{
+              "id": "google-maven-central-eu",
+              "name": "Google Maven Central (Europe)",
+              "mirrorOf": "central",
+              "url": "https://maven-central-eu.storage-download.googleapis.com/maven2/"
+            }]
           servers: |
             [{
               "id": "sonatype-nexus-snapshots",
@@ -148,7 +162,7 @@ jobs:
           CONFLUENCE_PASSWORD: ${{ secrets.CONFLUENCE_PASSWORD }}
       - name: Deploy GitHub Pages to snapshot
         if: ${{ inputs.pages != '' }}
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ${{ inputs.pages }}
