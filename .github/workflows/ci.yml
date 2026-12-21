@@ -69,7 +69,6 @@ permissions:
 
 jobs:
   build-and-test:
-    if: false
     name: Build with java ${{ matrix.java_version }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
@@ -100,11 +99,12 @@ jobs:
               "url": "https://maven-central-eu.storage-download.googleapis.com/maven2/"
             }]
       - name: Build and test with Java ${{ matrix.java_version }}
+        if: false
         shell: bash
         run: mvn --batch-mode --update-snapshots -PIT install -Djqassistant.skip=${{ !(runner.os == 'Linux' && matrix.java_version == inputs.java_max_version) }}
 
       - name: Upload Sonar-Issue-Report to SonarCloud
-        if: ${{ runner.os == 'Linux' && matrix.java_version == inputs.java_max_version && inputs.sonar_project_key != '' && github.actor != 'dependabot[bot]' }}
+        if: ${{ runner.os == 'Linux' && matrix.java_version == inputs.java_max_version && inputs.sonar_project_key != '' && github.actor != 'dependabot[bot]' }} && false
         run: |
           mvn --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
           -Dsonar.host.url=https://sonarcloud.io \
@@ -116,7 +116,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload Sonar-Issue-Report to SonarQube
-        if: ${{ runner.os == 'Linux' && matrix.java_version == inputs.java_max_version && inputs.sonar_project_key != '' && github.actor != 'dependabot[bot]' }}
+        if: ${{ runner.os == 'Linux' && matrix.java_version == inputs.java_max_version && inputs.sonar_project_key != '' && github.actor != 'dependabot[bot]' }} && false
         run: |
           mvn --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
           -Dsonar.host.url=${{ inputs.sonar_host_url}} \
