@@ -121,7 +121,7 @@ jobs:
           -Dsonar.host.url=${{ inputs.sonar_host_url}} \
           -Dsonar.projectKey=${{ inputs.sonar_project_key }} \
           -Dsonar.organization=${{ inputs.sonar_organization }} \
-          -Dsonar.externalIssuesReportPaths=target/jqassistant/report/sonar-issue/jqassistant-sonar-issue-report.json
+          -Dsonar.externalIssuesReportPaths="${{ github.workspace }}/target/jqassistant/report/sonar-issue/jqassistant-sonar-issue-report.json"
         env:
           SONAR_TOKEN: ${{ secrets.sonar_token }}
 
