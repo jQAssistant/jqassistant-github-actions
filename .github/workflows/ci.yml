@@ -102,6 +102,15 @@ jobs:
         shell: bash
         run: mvn --batch-mode --update-snapshots -PIT install -Djqassistant.skip=${{ !(runner.os == 'Linux' && matrix.java_version == inputs.java_max_version) }}
 
+      - name: Upload arc42 and manual artifacts
+        #if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && github.event_name != 'pull_request'
+        if: runner.os == 'Linux' && matrix.java_version == inputs.java_max_version
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-artifacts
+          if-no-files-found: warn
+          path: ./arc42/target/generated-docs/ ./target/jqassistant/ !./target/jqassistant/store/**
+
       - name: Upload Sonar-Issue-Report to SonarCloud
         if: ${{ runner.os == 'Linux' && matrix.java_version == inputs.java_max_version && inputs.sonar_project_key != '' && github.actor != 'dependabot[bot]' }}
         run: |
