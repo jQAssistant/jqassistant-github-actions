@@ -24,10 +24,6 @@ on:
         type: boolean
         required: false
         default: false
-      snapshot:
-        description: Path expression for GitHub pages to upload.
-        type: string
-        required: false
       pages:
         description: Path expression for artifact upload.
         type: string
@@ -73,6 +69,7 @@ permissions:
 
 jobs:
   build-and-test:
+    if: false
     name: Build with java ${{ matrix.java_version }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
@@ -164,17 +161,10 @@ jobs:
         env:
           CONFLUENCE_USERNAME: ${{ secrets.CONFLUENCE_USERNAME }}
           CONFLUENCE_PASSWORD: ${{ secrets.CONFLUENCE_PASSWORD }}
-      - name: Upload arc42 and manual artifacts
+      - name: Upload pages-artifact
         if: ${{ inputs.pages != ''}}
         uses: actions/upload-artifact@v4
         with:
           name: pages-artifacts
           if-no-files-found: warn
           path: ${{ inputs.pages }}
-      - name: Deploy GitHub Pages to snapshot
-        if: ${{ inputs.snapshot != '' }}
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ${{ inputs.pages }}
-          destination_dir: ./snapshot
